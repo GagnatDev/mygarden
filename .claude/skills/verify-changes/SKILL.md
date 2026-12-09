@@ -76,14 +76,14 @@ MONGO_TEST_URI=mongodb://127.0.0.1:27017 pnpm --filter backend test
 
 ## Node version
 
-The app requires **Node >= 24.23.0** at runtime, but a fresh shell often has Node 22 on `PATH`
+The app requires **Node >= 24.24.0** at runtime, but a fresh shell often has Node 22 on `PATH`
 (`/exec-daemon/node`). The test runner (vitest) runs fine on Node 22 — the
-`Unsupported engine` warning during `pnpm install`/test is harmless. If you need Node 24.23.0
+`Unsupported engine` warning during `pnpm install`/test is harmless. If you need Node 24.24.0
 (e.g. to run the app itself):
 
 ```bash
-. "$HOME/.nvm/nvm.sh" && nvm install 24.23.0 && nvm use 24.23.0
-export PATH="$HOME/.nvm/versions/node/v24.23.0/bin:$PATH"
+. "$HOME/.nvm/nvm.sh" && nvm install 24.24.0 && nvm use 24.24.0
+export PATH="$HOME/.nvm/versions/node/v24.24.0/bin:$PATH"
 ```
 
 ## Troubleshooting
