@@ -1,4 +1,4 @@
-import rateLimit, { type RateLimitExceededEventHandler } from 'express-rate-limit';
+import { rateLimit, type RateLimitExceededEventHandler } from 'express-rate-limit';
 import type { Response } from 'express';
 import type { Env } from '../config/env.js';
 
