@@ -33,20 +33,31 @@ if (typeof window.matchMedia !== 'function') {
   };
 }
 
-/** jsdom has no PointerEvent; map gestures use pointer capture + client coords. */
-/** jsdom has no blob: URLs; GridMapEditor uses createObjectURL for authenticated image fetch. */
+/**
+ * jsdom 31 implements blob URLs, but Vitest 5.1 cannot read those Blob bytes
+ * (`URL.createObjectURL` throws). Map and gallery tests only need a stable URL.
+ */
 let __blobUrlSeq = 0;
-if (typeof URL.createObjectURL !== 'function') {
-  URL.createObjectURL = (_blob: Blob) => {
-    __blobUrlSeq += 1;
-    return `blob:http://localhost/${__blobUrlSeq}`;
-  };
+URL.createObjectURL = (_blob: Blob) => {
+  __blobUrlSeq += 1;
+  return `blob:http://localhost/${__blobUrlSeq}`;
+};
+URL.revokeObjectURL = () => {
+  /* no-op in test env */
+};
+
+/**
+ * jsdom 31's pointer capture only accepts the mouse pointer id and throws
+ * NotFoundError for every other id, which aborts the gesture handler.
+ * Tests dispatch pointer events on the target themselves, so capture is a no-op.
+ */
+if (typeof Element !== 'undefined') {
+  Element.prototype.setPointerCapture = () => {};
+  Element.prototype.releasePointerCapture = () => {};
+  Element.prototype.hasPointerCapture = () => false;
 }
-if (typeof URL.revokeObjectURL !== 'function') {
-  URL.revokeObjectURL = () => {
-    /* no-op in test env */
-  };
-}
+
+/** jsdom has no PointerEvent; map gestures use pointer capture + client coords. */
 
 if (typeof globalThis.PointerEvent === 'undefined') {
   globalThis.PointerEvent = class extends MouseEvent {
